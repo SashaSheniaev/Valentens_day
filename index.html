@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Романтический день</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fx-gradient" aria-hidden="true"></div>
+  <div class="fx-hearts" id="heartsLayer" aria-hidden="true"></div>
+  <div class="fx-particles" id="particlesLayer" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero section" id="hero">
+      <div class="glass panel hero-box" id="heroBox">
+        <p class="eyebrow">Valentine Mode</p>
+        <h1>Ты — моё самое любимое уведомление ❤️</h1>
+        <h2 class="hero-subtitle" id="personalTitle">Для тебя, любимый человек</h2>
+
+        <div class="grid personal-grid">
+          <label class="field">
+            <span>Твоё имя</span>
+            <input id="nameInput" type="text" placeholder="Например: Алина" maxlength="28" />
+          </label>
+          <label class="field">
+            <span>Дата начала отношений</span>
+            <input id="startDateInput" type="date" />
+          </label>
+          <div class="actions">
+            <button class="btn neon" id="savePersonalBtn" type="button">Сохранить</button>
+            <button class="btn ghost" id="openHeartBtn" type="button">Открыть сердце</button>
+          </div>
+        </div>
+
+        <p class="counter">Мы вместе уже <strong id="daysTogether">0</strong> дней</p>
+        <p class="counter">Сколько секунд я тебя люблю: <strong id="loveSeconds">0</strong></p>
+
+        <div class="confession" id="confession">
+          <button class="heart-3d" id="heartTap" type="button" aria-label="Сердце">❤</button>
+          <p class="typing" id="typingText"></p>
+          <p class="secret-message" id="heartSecret">5 касаний сердца. Ты нашёл(ла) скрытое признание: я влюбляюсь в тебя каждый день заново.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="photoSection">
+      <div class="glass panel">
+        <h3>Наша фотография</h3>
+        <div class="photo-wrap">
+          <input id="photoInput" type="file" accept="image/*" />
+          <figure class="photo-frame" id="photoFrame">
+            <img id="photoPreview" alt="Ваше фото" />
+            <figcaption>Добавь фото, и оно появится в романтической рамке</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section games" id="games">
+      <h3>Мини-игры</h3>
+      <div class="cards">
+        <article class="glass panel game-card">
+          <h4>Поймай моё сердце</h4>
+          <div class="game-field" id="catchField">
+            <button class="run-heart" id="runHeart" type="button">❤</button>
+          </div>
+          <p class="game-result" id="catchResult">Поймал(а)! Моё сердце твоё навсегда 💘</p>
+        </article>
+
+        <article class="glass panel game-card">
+          <h4>Насколько хорошо ты меня знаешь?</h4>
+          <div id="quizBox"></div>
+        </article>
+
+        <article class="glass panel game-card">
+          <h4>Случайный комплимент</h4>
+          <button class="btn neon" id="complimentBtn" type="button">Новый комплимент</button>
+          <p class="compliment" id="complimentText">Нажми, чтобы получить комплимент</p>
+        </article>
+
+        <article class="glass panel game-card cupid-card">
+          <h4>Лук Купидона</h4>
+          <div class="cupid-stage" id="cupidStage">
+            <div class="target-heart">❤</div>
+            <div class="arrow" id="arrow">➶</div>
+          </div>
+          <button class="btn neon" id="shootBtn" type="button">Пустить стрелу</button>
+          <p class="game-result" id="cupidResult">Попадание! Любовь активирована 💗</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="secrets">
+      <div class="glass panel secret-panel">
+        <h3>Секретные фишки</h3>
+        <div class="secret-row">
+          <input id="secretWordInput" type="text" placeholder="Введите секретное слово" />
+          <button class="btn ghost" id="secretWordBtn" type="button">Проверить</button>
+        </div>
+        <p class="hint">Подсказка: слово из четырёх букв про любовь.</p>
+        <div class="secret-hover-zone" id="hoverZone">Наведи сюда курсор...</div>
+        <button class="btn secret-hover-btn" id="hoverSecretBtn" type="button">Скрытая кнопка найдена</button>
+      </div>
+    </section>
+
+    <section class="section final" id="final">
+      <h3>С любовью. Сегодня и всегда.</h3>
+      <button class="btn neon" id="hugBtn" type="button">Обнять ❤️</button>
+    </section>
+  </main>
+
+  <button class="tiny-secret-heart" id="tinySecretHeart" type="button" aria-label="Секретное сердечко">❤</button>
+
+  <div class="modal" id="mainModal" aria-hidden="true">
+    <div class="modal-card glass panel">
+      <h4 id="modalTitle">Для тебя</h4>
+      <p id="modalText">Ты моё самое тёплое чувство.</p>
+      <button class="btn" id="closeModalBtn" type="button">Закрыть</button>
+    </div>
+  </div>
+
+  <div class="secret-screen" id="secretScreen" aria-hidden="true">
+    <div class="glass panel">
+      <h3>Тайный экран открыт</h3>
+      <p>LOVE-код принят. Уровень нежности: бесконечность.</p>
+      <button class="btn" id="closeSecretScreenBtn" type="button">Вернуться</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
